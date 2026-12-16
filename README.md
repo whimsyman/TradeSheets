@@ -2,7 +2,13 @@
 
 [Open TradeSheets](https://sheets.justloofy.dev/) · [Day trading](https://sheets.justloofy.dev/#market/day-trading) · [Crypto](https://sheets.justloofy.dev/#market/crypto) · [Meme coins](https://sheets.justloofy.dev/#market/meme-coins)
 
-TradeSheets is a searchable reference for 159 trading concepts across 10 topics. Each sheet includes a visual guide, checks to make, a common mistake, further reading and 16 worked examples. The 2,544 scenarios use simulated data for education. They do not represent market quotes, backtests, forecasts or personalized advice.
+TradeSheets is a searchable reference for 183 trading concepts across 11 topics. Each sheet includes a visual guide, checks to make, a common mistake, further reading and 16 worked examples. The 2,928 scenarios use simulated data for education. They do not represent market quotes, backtests, forecasts or personalized advice.
+
+## Plan a spot trade
+
+Open the [crypto planner](https://sheets.justloofy.dev/#planner/crypto) or [meme coin planner](https://sheets.justloofy.dev/#planner/meme-coins). Select a sample setup, then enter a hypothetical buy price, a recent swing low and a buffer or a manual stop. Edit the two target prices, sale proportions and trading costs. The planner compares the net result of different exits, including a gap through the stop and total loss if a token cannot be sold.
+
+Read the [24 entry and exit guides](https://sheets.justloofy.dev/#entries-exits) for examples of confirmation, invalidation and reasons to pass. These exercises model long spot trades only. The planner never connects to a wallet or places orders. Draft inputs remain in memory until you reset the setup or reload the page.
 
 ## Explore
 
@@ -29,6 +35,9 @@ Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check the
 | `patterns.js` | Candlestick patterns and chart formations |
 | `technical.js` | Indicators, price action, trading styles and risk management |
 | `crypto.js` | Liquidity, tokenomics, on-chain metrics and derivatives |
+| `entries.js`, `exits.js` | Illustrated buy, sell and risk decisions |
+| `planner.js`, `planner.css` | Planner controls, scenarios, checklists and explanations |
+| `planner-model.js`, `planner-chart.js` | Spot trade arithmetic and annotated price illustrations |
 | `library.js` | Catalog, search, ranking and unique SVG identifiers |
 | `app.js` | Navigation, filters, sheet reader, comparison and bookmarks |
 | `practice.js` | Quiz sessions and answer review |

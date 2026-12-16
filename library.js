@@ -1,9 +1,12 @@
 import * as patterns from './patterns.js'
 import * as technical from './technical.js'
 import * as crypto from './crypto.js'
+import * as entries from './entries.js'
+import * as exits from './exits.js'
 
 export const EXAMPLES = 16
 export const topics = {
+  'Entries & Exits': 'plan',
   'Candlesticks': 'candles', 'Chart Patterns': 'patterns', 'Indicators': 'pulse', 'Price Action': 'chart',
   'Trading Styles': 'layers', 'Risk Management': 'shield', 'Liquidity': 'water', 'Tokenomics': 'pie',
   'On-chain': 'chain', 'Derivatives': 'bars'
@@ -13,7 +16,8 @@ export const markets = {
 }
 const first = [
   'bullish-engulfing','head-and-shoulders','rsi-divergence',
-  'bull-flag','moving-average-crossover','liquidity-depth',
+  'entry-retest','exit-plan-swing-low','liquidity-depth',
+  'bull-flag','moving-average-crossover','exit-plan-scale-out',
   'hammer','support-resistance','holder-concentration',
   'ascending-triangle','vwap','risk-reward',
   'bearish-engulfing','double-bottom','funding-rates',
@@ -22,6 +26,10 @@ const first = [
   'cup-and-handle','bollinger-bands','token-unlocks',
 ]
 const aliases = {
+  'entries & exits':'buy sell when to buy and when to sell entry point sell point profit targets stop loss trade plan',
+  'entry-retest':'when to buy confirm a breakout',
+  'exit-plan-swing-low':'where to put stop loss',
+  'exit-plan-resistance':'take profit sell points',
   'candle-anatomy':'ohlc basics open high low close candle stick anatomy beginner',
   'vwap':'volume weighted average price',
   'rsi-divergence':'relative strength index momentum',
@@ -45,7 +53,7 @@ export function normalize(input) {
 function searchable(strings) {
   return normalize(strings.map(v=>v+' '+(aliases[v.toLowerCase()] || '')).join(' '))
 }
-const datasets = [patterns,technical,crypto]
+const datasets = [patterns,technical,crypto,entries,exits]
 export const sheets = datasets.flatMap(dataset => dataset.sheets.map((s,n) => ({
   ...s,
   index:n, study:i => dataset.study(s,i),
@@ -92,8 +100,8 @@ export function shuffled(pool) {
 
 const marketLeads = {
   'Day Trading': ['opening-range-breakout','vwap','scalping','opening-gap','relative-volume','market-vs-limit','momentum-trading','prior-session-range','position-sizing','stop-vs-stop-limit','pullback-trading','breakout-volume','trend-following','mean-reversion','quoted-spread'],
-  'Crypto': ['liquidity-depth','funding-rates','token-unlocks','exchange-netflow','open-interest','market-cap','liquidation-cascade','constant-product','mvrv','perpetual-costs','ethereum-gas','cross-isolated','stablecoin-depeg','futures-basis','price-impact'],
-  'Meme Coins': ['holder-concentration','rug-pull-risk','hype-check','mint-authority','liquidity-lock','wash-trading','unsellable-tokens','price-impact','exit-liquidity','swap-slippage','freeze-authority','unit-price-bias','transfer-fees','token-approvals','liquidity-to-cap']
+  'Crypto': ['liquidity-depth','entry-retest','exit-plan-swing-low','exit-plan-resistance','funding-rates','entry-pullback','token-unlocks','exchange-netflow','open-interest','market-cap','liquidation-cascade','constant-product','mvrv','perpetual-costs','ethereum-gas','cross-isolated','stablecoin-depeg','futures-basis','price-impact'],
+  'Meme Coins': ['holder-concentration','entry-sellability','exit-plan-pool-stress','entry-fomo','exit-plan-scale-out','entry-pool-impact','rug-pull-risk','hype-check','mint-authority','liquidity-lock','wash-trading','unsellable-tokens','price-impact','exit-liquidity','swap-slippage','freeze-authority','unit-price-bias','transfer-fees','token-approvals','liquidity-to-cap']
 }
 export function featureMarket(results,market) {
   if (!marketLeads[market]) return

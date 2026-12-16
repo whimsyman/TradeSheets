@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./planner.css">
   <script>
     try {
       if (localStorage.getItem('ts-theme') === 'light') document.documentElement.dataset.theme = 'light'
@@ -31,6 +32,7 @@
       </a>
       <nav aria-label="Main">
         <a href="#library" data-page="library" aria-current="page"><span data-icon="library"></span>Library</a>
+        <a href="#planner" data-page="planner"><span data-icon="plan"></span><span><span class="nav-wide">Trade </span>Planner</span></a>
         <a href="#practice" data-page="practice"><span data-icon="practice"></span>Practice</a>
         <a href="#saved" data-page="saved"><span data-icon="bookmark"></span>Saved<span id="savedCount"></span></a>
       </nav>
@@ -61,12 +63,14 @@
       <div class="results">
         <div class="toolbar" id="toolbar"></div>
         <div id="applied"></div>
+        <div id="plan-link" hidden></div>
         <div id="cards"></div>
         <div id="more"></div>
         <noscript>Enable JavaScript to explore the interactive library.</noscript>
       </div>
     </section>
     <section id="practice" class="wrap" hidden></section>
+    <section id="planner-view" class="wrap" hidden></section>
   </main>
   <footer>
     <div class="wrap">

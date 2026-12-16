@@ -1,6 +1,7 @@
 import { icon } from './icons.js'
 import { EXAMPLES, topics, markets, sheets, byId, chartMarkup, searchSheets, shuffled, featureMarket } from './library.js'
 import { practice } from './practice.js'
+import { startPlanner } from './planner.js'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
@@ -21,6 +22,7 @@ const perPage = 24
 const fmt = num => num.toLocaleString('en-US')
 const clean = () => ({market:'All Markets',topic:'',bias:'',q:'',sort:'Featured',limit:perPage})
 const state = { library: clean(), saved: clean() }
+const pageName = () => ({library:'Trading Cheat Sheets',saved:'Saved Sheets',practice:'Practice',planner:'Trade Planner'})[page]+' · TradeSheets'
 const marketLinks = { 'Day Trading':'day-trading', Crypto:'crypto', 'Meme Coins':'meme-coins' }
 const badgeIcons = { Bullish:'up', Bearish:'down', Neutral:'flat', Risk:'shield', Metric:'pulse' }
 const badge = bias => `<span class="badge ${bias}">${icon(badgeIcons[bias],13)}${bias}</span>`
@@ -128,6 +130,10 @@ function renderToolbar() {
     + '<button data-action="reset">Clear all</button>' : ''
   $('#shortcut').hidden=!!f.q
   $('[data-action=clear-search]').hidden=!f.q
+  const offer=$('#plan-link')
+  offer.hidden=page!=='library' || (!['Meme Coins','Crypto'].includes(f.market) && f.topic!=='Entries & Exits' && !/buy|sell|stop|planner|take profit|entry|exit/i.test(f.q))
+  offer.innerHTML=offer.hidden?'':`<div>${icon('plan',21)}<span>Map an entry, stop-loss and profit targets</span></div>
+    <a class="btn" href="#planner/${f.market==='Meme Coins'?'meme-coins':'crypto'}">Open planner ${icon('flat',15)}</a>`
 }
 function card(s,i) {
   return `<article class="card" style="--delay:${Math.min(i,6)*32}ms">
@@ -157,7 +163,7 @@ function displayCards(start=0) {
 }
 function renderResults() {
   clearTimeout(searchTimer)
-  if (page==='practice') return
+  if (!state[page]) return
   input.value=filter().q
   filters()
   renderToolbar()
@@ -166,13 +172,13 @@ function renderResults() {
 function syncMarketLink() {
   if (page!=='library') return
   const market=marketLinks[filter().market]
-  history.replaceState({},'',market?'#market/'+market:'#library')
+  history.replaceState({},'',market?'#market/'+market:filter().topic==='Entries & Exits'?'#entries-exits':'#library')
 }
 function reset(key) {
   if(key) filter()[key]=clean()[key]
   else state[page]=clean()
   filter().limit=perPage
-  if (!key || key==='market') syncMarketLink()
+  if (!key || key==='market'||key==='topic') syncMarketLink()
   renderResults()
 }
 function selectFilter(button) {
@@ -180,7 +186,7 @@ function selectFilter(button) {
   const f=filter()
   f[key]=f[key]===value?clean()[key]:value
   f.limit=perPage
-  if(key==='market') syncMarketLink()
+  if(key==='market'||key==='topic') syncMarketLink()
   renderResults()
   if (panel.open) panel.close()
   else {
@@ -191,14 +197,17 @@ function selectFilter(button) {
 function showPage(next) {
   page=next
   const isQuiz=page==='practice'
-  $('#hero').hidden=$('#browse').hidden=isQuiz
+  const isPlanner=page==='planner'
+  $('#hero').hidden=$('#browse').hidden=isQuiz||isPlanner
   $('#practice').hidden=!isQuiz
-  document.title=(page==='library'?'Trading Cheat Sheets':isQuiz?'Practice':'Saved Sheets')+' · TradeSheets'
+  $('#planner-view').hidden=!isPlanner
+  document.title=pageName()
   for (const link of $$('nav a')) {
     if (link.dataset.page===page) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
   if (isQuiz) { practice.startPage([...saved]); return }
+  if (isPlanner) { startPlanner(location.hash.startsWith('#planner/')?location.hash.split('/')[1]:null); return }
   const isSaved=page==='saved'
   $('.hero-copy h1').innerHTML=(isSaved?'Saved Sheets':'Trading Cheat Sheets')+'<span>.</span>'
   $('#subtitle').textContent=isSaved ? 'Your bookmarked cheat sheets, saved in this browser.' :
@@ -263,6 +272,7 @@ function openSheet(sheet,i=0,push=true) {
         <a href="${html(sheet.source)}" target="_blank" rel="noopener noreferrer">${html(sheet.sourceName)} ${icon('up',14)}</a>
       </div>
     </div>
+    ${sheet.topic==='Entries & Exits'?`<a class="btn sheet-plan" href="#planner/${state.library.market==='Meme Coins' || !sheet.markets.includes('Crypto')?'meme-coins':'crypto'}">${icon('plan',16)}Try the trade planner ${icon('flat',16)}</a>`:''}
     <div class="table-label"><h3>Example data</h3><span>Simulated values</span></div>
     <div id="example-table"></div>
     <div class="reader-end"><p>${html(sheet.markets.join('  ·  '))}</p><p>For education only. Trading involves risk.</p></div>
@@ -349,24 +359,31 @@ function closeSheet() {
   clearToast()
   reader.close()
   current=null
-  document.title=(page==='library'?'Trading Cheat Sheets':page==='saved'?'Saved Sheets':'Practice')+' · TradeSheets'
+  document.title=pageName()
   if (history.state?.parent) history.back()
   else history.replaceState({},'','#'+page)
 }
 function route() {
   const [,slug,count]=location.hash.split('/')
   const item=location.hash.startsWith('#sheet/') && byId.get(slug)
-  const next=item?history.state?.parent || 'library':['#practice','#saved'].includes(location.hash)?location.hash.slice(1):'library'
+  const next=item?history.state?.parent || 'library':/^#planner(\/|$)/.test(location.hash)?'planner':['#practice','#saved'].includes(location.hash)?location.hash.slice(1):'library'
   const market=location.hash.startsWith('#market/') && Object.keys(marketLinks).find(key=>marketLinks[key]===slug)
-  if(market && market!==state.library.market) {
+  if(location.hash==='#entries-exits') {
+    if (page!=='library'||state.library.topic!=='Entries & Exits') {
+      state.library={...clean(),topic:'Entries & Exits'}
+      if(page==='library') renderResults()
+      window.scrollTo(0,0)
+    }
+  } else if(market && market!==state.library.market) {
     state.library={...clean(),market}
     if(page==='library') renderResults()
-  } else if (!market && !item && next==='library' && state.library.market!=='All Markets') {
+  } else if (!market && !item && next==='library' && (state.library.market!=='All Markets'||state.library.topic==='Entries & Exits')) {
     state.library=clean()
     if(page==='library') renderResults()
   }
   if (panel.open) panel.close()
-  if (page!==next) showPage(next)
+  if (page!==next || (!item && next==='planner')) showPage(next)
+  if (!item && next==='planner' && !reader.open) window.scrollTo(0,0)
   if(item) {
     const i=Number(count)-1
     openSheet(item,Number.isInteger(i)&&i>=0&&i<EXAMPLES?i:0,false)
@@ -374,13 +391,14 @@ function route() {
     clearToast()
     reader.close()
     current=null
-    document.title=(page==='library'?'Trading Cheat Sheets':page==='saved'?'Saved Sheets':'Practice')+' · TradeSheets'
+    document.title=pageName()
+    if (next==='planner' && location.hash.startsWith('#planner/')) window.scrollTo(0,0)
   }
 }
 const actions = {
   home:()=>{ state.library=clean(); go('library') },
   theme:toggleTheme,
-  random:()=>openSheet(shuffled(page==='practice'||!results.length?sheets:results)[0],Math.floor(Math.random()*EXAMPLES)),
+  random:()=>openSheet(shuffled(!state[page]||!results.length?sheets:results)[0],Math.floor(Math.random()*EXAMPLES)),
   more:()=>{
     const start=filter().limit
     filter().limit+=perPage
@@ -444,7 +462,7 @@ document.addEventListener('keydown',e=>{
   }
   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k') || (e.key==='/'&&e.target!==input)) {
     e.preventDefault()
-    if(page==='practice') go('library')
+    if(!state[page]) go('library')
     input.focus()
     input.select()
   } else if(e.target===input && e.key==='Enter') {

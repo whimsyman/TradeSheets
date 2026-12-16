@@ -1,5 +1,8 @@
 // Shared 24-unit line icons. Keep strokes the same weight across every control.
 const paths = {
+  plan: 'M4 20V4M4 20h17M7 15l4-5 3 2 6-8m-5 0h5v5',
+  target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 12h.1',
+  edit: 'M15 5l4 4m-16 12 5-1 13-13-4-4L4 16z',
   library: 'M4 4v16M8 4v16m4-14v14m3-16 5 15',
   practice: 'm2 9 10-5 10 5-10 5zM6 11v5c3.5 3 8.5 3 12 0v-5m4-2v6',
   bookmark: 'M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.8L5 21V4.5a1 1 0 0 1 1-1Z',
