@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Explore interactive trading cheat sheets for day trading, crypto and meme coins. Study candlesticks, chart patterns, indicators, risk and liquidity with illustrated examples.">
+  <meta property="og:title" content="TradeSheets — Trading Cheat Sheets">
+  <meta property="og:description" content="Explore illustrated trading concepts, compare scenarios and practice reading charts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sheets.justloofy.dev/">
+  <title>TradeSheets — Trading Cheat Sheets</title>
+  <link rel="canonical" href="https://sheets.justloofy.dev/">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    try {
+      if (localStorage.getItem('ts-theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <script type="module" src="./hero.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#library" class="brand" data-action="home" aria-label="TradeSheets home">
+        <img alt="" src="./assets/mark.svg" width="36" height="36">TradeSheets
+      </a>
+      <nav aria-label="Main">
+        <a href="#library" data-page="library" aria-current="page"><span data-icon="library"></span>Library</a>
+        <a href="#practice" data-page="practice"><span data-icon="practice"></span>Practice</a>
+        <a href="#saved" data-page="saved"><span data-icon="bookmark"></span>Saved<span id="savedCount"></span></a>
+      </nav>
+      <div class="actions">
+        <button data-action="random" class="btn random" aria-label="Random sheet" title="Open a random sheet"><span data-icon="shuffle"></span><span>Random sheet</span></button>
+        <button data-action="theme" class="icon-btn" aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="hero" id="hero">
+      <div class="wrap">
+        <div class="landscape" aria-hidden="true"><canvas id="terrain"></canvas><div id="ticker"></div></div>
+        <div class="hero-copy">
+          <h1>Trading Cheat Sheets<span>.</span></h1>
+          <p id="subtitle">A visual guide to day trading, crypto, and meme coins.</p>
+          <div class="search-box" role="search">
+            <span data-icon="search"></span>
+            <input id="search" name="search" type="search" aria-label="Search cheat sheets" autocomplete="off" placeholder="Search patterns, indicators, strategies..." spellcheck="false">
+            <kbd id="shortcut">Ctrl K</kbd>
+            <button data-action="clear-search" aria-label="Clear search" class="icon-btn" hidden><span data-icon="x"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="wrap browse" id="browse" aria-label="Browse cheat sheets">
+      <aside id="sidebar" aria-label="Filter sheets"></aside>
+      <div class="results">
+        <div class="toolbar" id="toolbar"></div>
+        <div id="applied"></div>
+        <div id="cards"></div>
+        <div id="more"></div>
+        <noscript>Enable JavaScript to explore the interactive library.</noscript>
+      </div>
+    </section>
+    <section id="practice" class="wrap" hidden></section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>TradeSheets</span>
+      <p>Educational examples only. All chart data is simulated. Trading involves risk.</p>
+      <button class="link" data-action="about">About &amp; sources</button>
+      <a href="https://github.com/whimsyman/TradeSheets" aria-label="GitHub repository" target="_blank" rel="noopener" data-icon="github"></a>
+    </div>
+  </footer>
+  <dialog id="reader" aria-label="Cheat sheet"></dialog>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
