@@ -1,8 +1,10 @@
 # TradeSheets
 
-[Open TradeSheets](https://sheets.justloofy.dev/) · [Day trading](https://sheets.justloofy.dev/#market/day-trading) · [Crypto](https://sheets.justloofy.dev/#market/crypto) · [Meme coins](https://sheets.justloofy.dev/#market/meme-coins)
+[Open TradeSheets](https://sheets.justloofy.dev/) · [Day trading](https://sheets.justloofy.dev/#course/day-trading) · [Crypto](https://sheets.justloofy.dev/#course/crypto) · [Meme coins](https://sheets.justloofy.dev/#course/meme-coins)
 
-TradeSheets is a searchable reference for 183 trading concepts across 11 topics. Each sheet includes a visual guide, checks to make, a common mistake, further reading and 16 worked examples. The 2,928 scenarios use simulated data for education. They do not represent market quotes, backtests, forecasts or personalized advice.
+TradeSheets has three beginner courses with 36 short, illustrated lessons. Each course has four modules and takes you from basic terms to a simulated trading decision. Allow about 2–3 minutes per lesson. Answer a quick question to mark a lesson complete. Each course ends with a six-question quiz, explanations and links to revisit the relevant lessons.
+
+The searchable [cheat sheet library](https://sheets.justloofy.dev/#library) covers 183 trading concepts across 11 topics. Each sheet includes a visual guide, checks to make, a common mistake, further reading and 16 worked examples. The 2,928 scenarios use simulated data for education. They do not represent market quotes, backtests, forecasts or personalized advice.
 
 ## Plan a spot trade
 
@@ -16,7 +18,7 @@ Read the [24 entry and exit guides](https://sheets.justloofy.dev/#entries-exits)
 - Open a sheet and use **←** and **→** to change scenarios. Select the example number to browse all 16 charts.
 - Click a chart to enlarge it. Compare two scenarios side by side or replay the drawings.
 - Save a sheet in your browser, copy a link to an individual example or print it with its table and explanation.
-- [Practice](https://sheets.justloofy.dev/#practice) with 5, 10 or 20 questions, then retry missed concepts.
+- Select **Continue course** to return to an unfinished lesson in the same browser.
 
 ## Run locally
 
@@ -26,7 +28,7 @@ The site uses native browser JavaScript, SVG and Canvas. No build, package insta
 node dev.mjs
 ```
 
-Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check the library, chart geometry, example uniqueness, table shapes, filters and search.
+Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check lessons, quiz scoring, progress recovery, planner calculations, chart geometry, example uniqueness, tables, filters and search.
 
 ## Source map
 
@@ -40,7 +42,9 @@ Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check the
 | `planner-model.js`, `planner-chart.js` | Spot trade arithmetic and annotated price illustrations |
 | `library.js` | Catalog, search, ranking and unique SVG identifiers |
 | `app.js` | Navigation, filters, sheet reader, comparison and bookmarks |
-| `practice.js` | Quiz sessions and answer review |
+| `course-day.js`, `course-crypto.js`, `course-meme.js` | Lessons, questions, answer explanations and sources |
+| `curriculum.js` | Course routes, progress and scoring |
+| `courses.js`, `courses.css`, `course-art.js` | Course pages, interactive checks, quizzes and cover art |
 | `hero.js` | Procedural market illustration |
 | `index.html`, `style.css`, `icons.js` | Layout, responsive themes, print styles and icons |
 
@@ -48,6 +52,6 @@ Every study is deterministic. A URL such as [Bullish Engulfing, example 3](https
 
 ## Hosting
 
-GitHub Pages serves the root of `main` at `sheets.justloofy.dev` over HTTPS. The `CNAME` file records the custom domain. Browser storage holds only bookmarks and display preferences. The app uses no analytics or third-party runtime services.
+GitHub Pages serves the root of `main` at `sheets.justloofy.dev` over HTTPS. The `CNAME` file records the custom domain. Lesson progress, quiz answers, best scores, bookmarks and display preferences stay in this browser. Clearing site data removes them. The app uses no analytics or third-party runtime services.
 
 [Inter](https://rsms.me/inter/) is bundled under the [SIL Open Font License](assets/Inter-LICENSE.txt).

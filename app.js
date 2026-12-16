@@ -1,7 +1,7 @@
 import { icon } from './icons.js'
 import { EXAMPLES, topics, markets, sheets, byId, chartMarkup, searchSheets, shuffled, featureMarket } from './library.js'
-import { practice } from './practice.js'
 import { startPlanner } from './planner.js'
+import { learning } from './courses.js'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
@@ -22,7 +22,7 @@ const perPage = 24
 const fmt = num => num.toLocaleString('en-US')
 const clean = () => ({market:'All Markets',topic:'',bias:'',q:'',sort:'Featured',limit:perPage})
 const state = { library: clean(), saved: clean() }
-const pageName = () => ({library:'Trading Cheat Sheets',saved:'Saved Sheets',practice:'Practice',planner:'Trade Planner'})[page]+' · TradeSheets'
+const pageName = () => ({courses:learning.title,library:'Trading Cheat Sheets',saved:'Saved Sheets',planner:'Trade Planner'})[page]+' · TradeSheets'
 const marketLinks = { 'Day Trading':'day-trading', Crypto:'crypto', 'Meme Coins':'meme-coins' }
 const badgeIcons = { Bullish:'up', Bearish:'down', Neutral:'flat', Risk:'shield', Metric:'pulse' }
 const badge = bias => `<span class="badge ${bias}">${icon(badgeIcons[bias],13)}${bias}</span>`
@@ -194,20 +194,31 @@ function selectFilter(button) {
     if ($('#browse').getBoundingClientRect().top < -10) $('#browse').scrollIntoView({behavior:'instant'})
   }
 }
-function showPage(next) {
+function showPage(next,hash=location.hash) {
   page=next
-  const isQuiz=page==='practice'
   const isPlanner=page==='planner'
-  $('#hero').hidden=$('#browse').hidden=isQuiz||isPlanner
-  $('#practice').hidden=!isQuiz
+  const courses=page==='courses'
+  $('#learning').hidden=!courses
+  $('#browse').hidden=!state[page]
+  $('#hero').hidden=isPlanner
+  $('#hero').classList.toggle('learning-hero',courses)
+  $('.search-box').hidden=courses
+  $('.learn-facts').hidden=!courses
   $('#planner-view').hidden=!isPlanner
   document.title=pageName()
   for (const link of $$('nav a')) {
     if (link.dataset.page===page) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
-  if (isQuiz) { practice.startPage([...saved]); return }
   if (isPlanner) { startPlanner(location.hash.startsWith('#planner/')?location.hash.split('/')[1]:null); return }
+  if (courses) {
+    $('.hero-copy h1').innerHTML='Learn to Trade<span>.</span>'
+    $('#subtitle').textContent='Start with short, visual lessons built for beginners.'
+    learning.show(hash)
+    $('#hero').hidden=!learning.hub
+    document.title=pageName()
+    return
+  }
   const isSaved=page==='saved'
   $('.hero-copy h1').innerHTML=(isSaved?'Saved Sheets':'Trading Cheat Sheets')+'<span>.</span>'
   $('#subtitle').textContent=isSaved ? 'Your bookmarked cheat sheets, saved in this browser.' :
@@ -216,7 +227,7 @@ function showPage(next) {
   renderResults()
 }
 function go(next) {
-  if (next!==page || location.hash.startsWith('#sheet/')) history.pushState({},'', '#'+next)
+  if (next!==page || location.hash.startsWith('#sheet/') || (next==='courses'&&!learning.hub)) history.pushState({},'', '#'+next)
   showPage(next)
   syncMarketLink()
   window.scrollTo(0,0)
@@ -232,7 +243,7 @@ function modalHeader(title) {
   return `<div class="panel-title"><h2 id="panel-title">${title}</h2>${closePanel}</div>`
 }
 function about() {
-  modal(modalHeader('About TradeSheets')+`<div class="prose"><p>Study ${sheets.length} concepts through ${total} illustrated scenarios. Each sheet pairs an explanation with 16 simulated examples, a data table and a source for further reading.</p>
+  modal(modalHeader('About TradeSheets')+`<div class="prose"><p>Start with one of three beginner courses or explore ${sheets.length} cheat sheets. Each sheet pairs an explanation with 16 simulated examples, a data table and a source for further reading.</p>
     <h3>How to read the examples</h3>
     <p>On candlesticks, green marks a close above the open and coral marks a close below. Wicks mark the high and low. Other diagrams use color to separate values or scenarios. Read the table for exact quantities and units.</p>
     <p>Bullish and bearish labels describe common interpretations. An example can play out in either direction. The mix of outcomes is designed for practice and says nothing about real-world odds.</p>
@@ -242,14 +253,14 @@ function about() {
       <li><a href="https://www.finra.org/investors/insights/frequent-intraday-trading">FINRA · Intraday trading risks ${icon('up',14)}</a></li>
       <li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/crypto-scams">Investor.gov · Crypto scams ${icon('up',14)}</a></li>
       <li><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/what-is-technical-analysis">Fidelity · Technical analysis ${icon('up',14)}</a></li>
-    </ul><h3>On this device</h3><p>Bookmarks and display preferences are stored in this browser. Clearing site data removes them.</p></div>`)
+    </ul><h3>On this device</h3><p>Lesson progress, quiz results, bookmarks and display preferences are stored in this browser. Clearing site data removes them.</p></div>`)
 }
 function openSheet(sheet,i=0,push=true) {
   if (panel.open) panel.close()
   clearToast()
   current=sheet
   example=i
-  if (push) history.pushState({parent:page},'',`#sheet/${sheet.id}/${i+1}`)
+  if (push) history.pushState({parent:page,from:location.hash},'',`#sheet/${sheet.id}/${i+1}`)
   document.title=sheet.title+' · TradeSheets'
   const sections=[['book','How to read it',sheet.read],['check','What to check',sheet.check],['alert','Common mistake',sheet.trap]]
   reader.setAttribute('aria-label',sheet.title)
@@ -364,9 +375,11 @@ function closeSheet() {
   else history.replaceState({},'','#'+page)
 }
 function route() {
+  if (location.hash==='#practice') history.replaceState({},'','#courses')
   const [,slug,count]=location.hash.split('/')
   const item=location.hash.startsWith('#sheet/') && byId.get(slug)
-  const next=item?history.state?.parent || 'library':/^#planner(\/|$)/.test(location.hash)?'planner':['#practice','#saved'].includes(location.hash)?location.hash.slice(1):'library'
+  const courseRoute=!location.hash || /^#courses?(\/|$)/.test(location.hash)
+  const next=item?history.state?.parent || 'library':courseRoute?'courses':/^#planner(\/|$)/.test(location.hash)?'planner':location.hash==='#saved'?'saved':'library'
   const market=location.hash.startsWith('#market/') && Object.keys(marketLinks).find(key=>marketLinks[key]===slug)
   if(location.hash==='#entries-exits') {
     if (page!=='library'||state.library.topic!=='Entries & Exits') {
@@ -382,7 +395,9 @@ function route() {
     if(page==='library') renderResults()
   }
   if (panel.open) panel.close()
-  if (page!==next || (!item && next==='planner')) showPage(next)
+  const courseChange=courseRoute&&(page!=='courses'||location.hash!==learning.hash)
+  if (page!==next || (!item && next==='planner') || courseChange) showPage(next,item?history.state?.from:location.hash)
+  if (courseChange) window.scrollTo(0,0)
   if (!item && next==='planner' && !reader.open) window.scrollTo(0,0)
   if(item) {
     const i=Number(count)-1

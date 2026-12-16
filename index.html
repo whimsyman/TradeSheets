@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="Explore interactive trading cheat sheets for day trading, crypto and meme coins. Study candlesticks, chart patterns, indicators, risk and liquidity with illustrated examples.">
-  <meta property="og:title" content="TradeSheets — Trading Cheat Sheets">
-  <meta property="og:description" content="Explore illustrated trading concepts, compare scenarios and practice reading charts.">
+  <meta name="description" content="Learn the basics of day trading, crypto and meme coins with three beginner courses, 36 short lessons and an illustrated reference library.">
+  <meta property="og:title" content="TradeSheets — Beginner Trading Courses">
+  <meta property="og:description" content="Read charts, plan simulated trades and check what you learned in three short beginner courses.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sheets.justloofy.dev/">
-  <title>TradeSheets — Trading Cheat Sheets</title>
+  <title>TradeSheets — Beginner Trading Courses</title>
   <link rel="canonical" href="https://sheets.justloofy.dev/">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./planner.css">
+  <link rel="stylesheet" href="./courses.css">
   <script>
     try {
       if (localStorage.getItem('ts-theme') === 'light') document.documentElement.dataset.theme = 'light'
@@ -27,13 +28,13 @@
   <a href="#content" class="skip">Skip to content</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a href="#library" class="brand" data-action="home" aria-label="TradeSheets home">
+      <a href="#courses" class="brand" data-page="courses" aria-label="TradeSheets home">
         <img alt="" src="./assets/mark.svg" width="36" height="36">TradeSheets
       </a>
       <nav aria-label="Main">
-        <a href="#library" data-page="library" aria-current="page"><span data-icon="library"></span>Library</a>
+        <a href="#courses" data-page="courses" aria-current="page"><span data-icon="book"></span>Courses</a>
+        <a href="#library" data-page="library"><span data-icon="library"></span>Library</a>
         <a href="#planner" data-page="planner"><span data-icon="plan"></span><span><span class="nav-wide">Trade </span>Planner</span></a>
-        <a href="#practice" data-page="practice"><span data-icon="practice"></span>Practice</a>
         <a href="#saved" data-page="saved"><span data-icon="bookmark"></span>Saved<span id="savedCount"></span></a>
       </nav>
       <div class="actions">
@@ -47,9 +48,10 @@
       <div class="wrap">
         <div class="landscape" aria-hidden="true"><canvas id="terrain"></canvas><div id="ticker"></div></div>
         <div class="hero-copy">
-          <h1>Trading Cheat Sheets<span>.</span></h1>
-          <p id="subtitle">A visual guide to day trading, crypto, and meme coins.</p>
-          <div class="search-box" role="search">
+          <h1>Learn to Trade<span>.</span></h1>
+          <p id="subtitle">Start with short, visual lessons built for beginners.</p>
+          <div class="learn-facts"><span><i data-icon="layers"></i>3 courses</span><span><i data-icon="book"></i>36 lessons</span><span><i data-icon="clock"></i>2–3 min each</span></div>
+          <div class="search-box" role="search" hidden>
             <span data-icon="search"></span>
             <input id="search" name="search" type="search" aria-label="Search cheat sheets" autocomplete="off" placeholder="Search patterns, indicators, strategies..." spellcheck="false">
             <kbd id="shortcut">Ctrl K</kbd>
@@ -58,7 +60,8 @@
         </div>
       </div>
     </div>
-    <section class="wrap browse" id="browse" aria-label="Browse cheat sheets">
+    <section class="wrap" id="learning" aria-label="Trading courses"><noscript>Enable JavaScript to explore the courses and interactive cheat sheets.</noscript></section>
+    <section class="wrap browse" id="browse" aria-label="Browse cheat sheets" hidden>
       <aside id="sidebar" aria-label="Filter sheets"></aside>
       <div class="results">
         <div class="toolbar" id="toolbar"></div>
@@ -69,7 +72,6 @@
         <noscript>Enable JavaScript to explore the interactive library.</noscript>
       </div>
     </section>
-    <section id="practice" class="wrap" hidden></section>
     <section id="planner-view" class="wrap" hidden></section>
   </main>
   <footer>

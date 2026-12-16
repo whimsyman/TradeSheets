@@ -1,10 +1,15 @@
 // Shared 24-unit line icons. Keep strokes the same weight across every control.
 const paths = {
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',
+  award: 'M18 9A6 6 0 1 1 6 9a6 6 0 1 1 12 0ZM8 14l-2 8 6-3 6 3-2-8',
+  left: 'M21 12H3m7-7-7 7 7 7',
+  right: 'M3 12h18m-7-7 7 7-7 7',
+  play: 'M6 3v18l15-9z',
   plan: 'M4 20V4M4 20h17M7 15l4-5 3 2 6-8m-5 0h5v5',
   target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 12h.1',
   edit: 'M15 5l4 4m-16 12 5-1 13-13-4-4L4 16z',
   library: 'M4 4v16M8 4v16m4-14v14m3-16 5 15',
-  practice: 'm2 9 10-5 10 5-10 5zM6 11v5c3.5 3 8.5 3 12 0v-5m4-2v6',
+  graduate: 'm2 9 10-5 10 5-10 5zM6 11v5c3.5 3 8.5 3 12 0v-5m4-2v6',
   bookmark: 'M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.8L5 21V4.5a1 1 0 0 1 1-1Z',
   shuffle: 'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.5 5-3.5m4-5C15.5 7.3 16.5 6 18 6h3m-3-3 3 3-3 3',
   sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0Z',
