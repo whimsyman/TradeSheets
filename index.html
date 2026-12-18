@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="#faf9f4">
   <meta name="description" content="Learn the basics of day trading, crypto and meme coins with three beginner courses, 36 short lessons and an illustrated reference library.">
   <meta property="og:title" content="TradeSheets — Beginner Trading Courses">
   <meta property="og:description" content="Read charts, plan simulated trades and check what you learned in three short beginner courses.">
@@ -13,15 +13,15 @@
   <link rel="canonical" href="https://sheets.justloofy.dev/">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./planner.css">
   <link rel="stylesheet" href="./courses.css">
   <script>
     try {
-      if (localStorage.getItem('ts-theme') === 'light') document.documentElement.dataset.theme = 'light'
+      if (localStorage.getItem('ts-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
     } catch {}
   </script>
-  <script type="module" src="./hero.js"></script>
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -32,10 +32,10 @@
         <img alt="" src="./assets/mark.svg" width="36" height="36">TradeSheets
       </a>
       <nav aria-label="Main">
-        <a href="#courses" data-page="courses" aria-current="page"><span data-icon="book"></span>Courses</a>
-        <a href="#library" data-page="library"><span data-icon="library"></span>Library</a>
-        <a href="#planner" data-page="planner"><span data-icon="plan"></span><span><span class="nav-wide">Trade </span>Planner</span></a>
-        <a href="#saved" data-page="saved"><span data-icon="bookmark"></span>Saved<span id="savedCount"></span></a>
+        <a href="#courses" data-page="courses" aria-current="page">Courses</a>
+        <a href="#library" data-page="library">Library</a>
+        <a href="#planner" data-page="planner"><span><span class="nav-wide">Trade </span>Planner</span></a>
+        <a href="#saved" data-page="saved">Saved<span id="savedCount"></span></a>
       </nav>
       <div class="actions">
         <button data-action="random" class="btn random" aria-label="Random sheet" title="Open a random sheet"><span data-icon="shuffle"></span><span>Random sheet</span></button>
@@ -44,19 +44,17 @@
     </div>
   </header>
   <main id="content" tabindex="-1">
-    <div class="hero" id="hero">
+    <div class="hero" id="hero" hidden>
       <div class="wrap">
-        <div class="landscape" aria-hidden="true"><canvas id="terrain"></canvas><div id="ticker"></div></div>
         <div class="hero-copy">
-          <h1>Learn to Trade<span>.</span></h1>
-          <p id="subtitle">Start with short, visual lessons built for beginners.</p>
-          <div class="learn-facts"><span><i data-icon="layers"></i>3 courses</span><span><i data-icon="book"></i>36 lessons</span><span><i data-icon="clock"></i>2–3 min each</span></div>
-          <div class="search-box" role="search" hidden>
-            <span data-icon="search"></span>
-            <input id="search" name="search" type="search" aria-label="Search cheat sheets" autocomplete="off" placeholder="Search patterns, indicators, strategies..." spellcheck="false">
-            <kbd id="shortcut">Ctrl K</kbd>
-            <button data-action="clear-search" aria-label="Clear search" class="icon-btn" hidden><span data-icon="x"></span></button>
-          </div>
+          <h1>Cheat sheet library</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="search-box" role="search">
+          <span data-icon="search"></span>
+          <input id="search" name="search" type="search" aria-label="Search cheat sheets" autocomplete="off" placeholder="Search patterns, indicators, strategies…" spellcheck="false">
+          <kbd id="shortcut">Ctrl K</kbd>
+          <button data-action="clear-search" aria-label="Clear search" class="icon-btn" hidden><span data-icon="x"></span></button>
         </div>
       </div>
     </div>
@@ -77,7 +75,7 @@
   <footer>
     <div class="wrap">
       <span>TradeSheets</span>
-      <p>Educational examples only. All chart data is simulated. Trading involves risk.</p>
+      <p>All examples use simulated data. Trading involves risk.</p>
       <button class="link" data-action="about">About &amp; sources</button>
       <a href="https://github.com/whimsyman/TradeSheets" aria-label="GitHub repository" target="_blank" rel="noopener" data-icon="github"></a>
     </div>

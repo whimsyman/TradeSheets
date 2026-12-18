@@ -22,7 +22,7 @@ Read the [24 entry and exit guides](https://sheets.justloofy.dev/#entries-exits)
 
 ## Run locally
 
-The site uses native browser JavaScript, SVG and Canvas. No build, package install, accounts, market feeds or API keys are required. With Node.js 22.7+ installed, run the following from this directory.
+The site uses native browser JavaScript, interactive SVG charts and WebP illustrations. No build, package install, accounts, market feeds or API keys are required. With Node.js 22.7+ installed, run the following from this directory.
 
 ```sh
 node dev.mjs
@@ -44,8 +44,8 @@ Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check les
 | `app.js` | Navigation, filters, sheet reader, comparison and bookmarks |
 | `course-day.js`, `course-crypto.js`, `course-meme.js` | Lessons, questions, answer explanations and sources |
 | `curriculum.js` | Course routes, progress and scoring |
-| `courses.js`, `courses.css`, `course-art.js` | Course pages, interactive checks, quizzes and cover art |
-| `hero.js` | Procedural market illustration |
+| `courses.js`, `courses.css` | Course pages, interactive checks and quizzes |
+| `assets/*.webp` | Mountain panorama and three illustrated course covers |
 | `index.html`, `style.css`, `icons.js` | Layout, responsive themes, print styles and icons |
 
 Every study is deterministic. A URL such as [Bullish Engulfing, example 3](https://sheets.justloofy.dev/#sheet/bullish-engulfing/3) always opens the same scenario. References are attached to individual sheets. The chart data, tables and notes are generated locally from the same example inputs.
@@ -54,4 +54,4 @@ Every study is deterministic. A URL such as [Bullish Engulfing, example 3](https
 
 GitHub Pages serves the root of `main` at `sheets.justloofy.dev` over HTTPS. The `CNAME` file records the custom domain. Lesson progress, quiz answers, best scores, bookmarks and display preferences stay in this browser. Clearing site data removes them. The app uses no analytics or third-party runtime services.
 
-[Inter](https://rsms.me/inter/) is bundled under the [SIL Open Font License](assets/Inter-LICENSE.txt).
+[Newsreader](https://github.com/productiontype/Newsreader) and [Inter](https://rsms.me/inter/) are bundled under the SIL Open Font License. See the [Newsreader license](assets/Newsreader-LICENSE.txt) and [Inter license](assets/Inter-LICENSE.txt).

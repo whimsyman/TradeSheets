@@ -55,7 +55,7 @@ function setTheme() {
   b.innerHTML=icon(light?'moon':'sun',21)
   b.title='Switch to '+(light?'dark':'light')+' mode'
   b.setAttribute('aria-label',b.title)
-  $('meta[name="theme-color"]').content=light?'#f6f8fa':'#0b0d10'
+  $('meta[name="theme-color"]').content=light?'#faf9f4':'#131e1a'
 }
 function toggleTheme() {
   const root = document.documentElement
@@ -111,10 +111,10 @@ function filters() {
 }
 function renderToolbar() {
   const f=filter()
-  let title=page==='saved'?'Saved Sheets':'All Sheets'
+  let title=page==='saved'?'Bookmarks':'All sheets'
   if (f.market!=='All Markets') title=f.market
   if (f.topic) title=f.topic
-  if (f.q.trim()) title='Search Results'
+  if (f.q.trim()) title='Search results'
   const applied=Object.keys(clean()).filter(key=>['market','topic','bias','q'].includes(key)&&f[key]!==clean()[key])
   const options = [page==='saved'?'Recently saved':f.q.trim()?'Relevance':'Featured','A–Z','Z–A']
   const selected = f.sort==='Featured'?options[0]:f.sort
@@ -156,14 +156,18 @@ function displayCards(start=0) {
   if (!limit) {
     const blank=page==='saved' && !saved.size
     cards.innerHTML=`<div class="empty">${icon(blank?'bookmark':'search',34)}
-      <h2>${blank?'No saved sheets yet':'No matching sheets'}</h2>
-      <p>${blank?'Use the bookmark on any sheet to keep it here on this device.':'Try a different search or clear the active filters to see more sheets.'}</p>
+      <h2>${blank?'No bookmarks yet':'No matching sheets'}</h2>
+      <p>${blank?'Select the bookmark on any chart in the library to save it here.':'Try a different search or clear the active filters to see more sheets.'}</p>
       <button class="btn primary" data-action="${blank?'home':'reset'}">${blank?'Explore library':'Clear all filters'}</button></div>`
   }
 }
 function renderResults() {
   clearTimeout(searchTimer)
   if (!state[page]) return
+  const emptySaved=page==='saved'&&!saved.size
+  $('#browse').classList.toggle('no-bookmarks',emptySaved)
+  $('.search-box').hidden=emptySaved
+  if (emptySaved) state.saved=clean()
   input.value=filter().q
   filters()
   renderToolbar()
@@ -200,10 +204,7 @@ function showPage(next,hash=location.hash) {
   const courses=page==='courses'
   $('#learning').hidden=!courses
   $('#browse').hidden=!state[page]
-  $('#hero').hidden=isPlanner
-  $('#hero').classList.toggle('learning-hero',courses)
-  $('.search-box').hidden=courses
-  $('.learn-facts').hidden=!courses
+  $('#hero').hidden=isPlanner||courses
   $('#planner-view').hidden=!isPlanner
   document.title=pageName()
   for (const link of $$('nav a')) {
@@ -212,18 +213,15 @@ function showPage(next,hash=location.hash) {
   }
   if (isPlanner) { startPlanner(location.hash.startsWith('#planner/')?location.hash.split('/')[1]:null); return }
   if (courses) {
-    $('.hero-copy h1').innerHTML='Learn to Trade<span>.</span>'
-    $('#subtitle').textContent='Start with short, visual lessons built for beginners.'
     learning.show(hash)
-    $('#hero').hidden=!learning.hub
     document.title=pageName()
     return
   }
   const isSaved=page==='saved'
-  $('.hero-copy h1').innerHTML=(isSaved?'Saved Sheets':'Trading Cheat Sheets')+'<span>.</span>'
-  $('#subtitle').textContent=isSaved ? 'Your bookmarked cheat sheets, saved in this browser.' :
-    `Explore ${total} visual examples for day trading, crypto, and meme coins.`
-  input.placeholder=isSaved?'Search saved sheets...':'Search patterns, indicators, strategies...'
+  $('.hero-copy h1').textContent=isSaved?'Saved sheets':'Cheat sheet library'
+  $('#subtitle').textContent=isSaved ? 'Your bookmarks stay in this browser.' :
+    `${sheets.length} trading concepts with ${total} illustrated examples.`
+  input.placeholder=isSaved?'Search saved sheets…':'Search patterns, indicators, strategies…'
   renderResults()
 }
 function go(next) {
@@ -387,9 +385,10 @@ function route() {
       if(page==='library') renderResults()
       window.scrollTo(0,0)
     }
-  } else if(market && market!==state.library.market) {
+  } else if(market && (page!=='library' || market!==state.library.market)) {
     state.library={...clean(),market}
     if(page==='library') renderResults()
+    window.scrollTo(0,0)
   } else if (!market && !item && next==='library' && (state.library.market!=='All Markets'||state.library.topic==='Entries & Exits')) {
     state.library=clean()
     if(page==='library') renderResults()
@@ -477,7 +476,7 @@ document.addEventListener('keydown',e=>{
   }
   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k') || (e.key==='/'&&e.target!==input)) {
     e.preventDefault()
-    if(!state[page]) go('library')
+    if(!state[page]||$('.search-box').hidden) go('library')
     input.focus()
     input.select()
   } else if(e.target===input && e.key==='Enter') {

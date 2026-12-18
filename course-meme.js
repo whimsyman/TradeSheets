@@ -6,15 +6,15 @@ export const modules = [
     lessons: [
       {
         title: 'What moves a meme coin?',
-        goal: 'Learn why a popular joke can become a risky trade.',
+        goal: 'Can 279 posts tell you how many people bought a coin?',
         steps: [
           {
             title: 'Meet Button',
-            text: 'Imagine a funny picture of a lost button goes viral. Someone creates Button, a digital token people can buy and sell. That makes it a meme coin. Much of its price can depend on how many people still want to join the joke.'
+            text: 'Suppose a photo of a lost button becomes a running joke online. Someone turns the joke into a token called Button. It’s a meme coin, and its price can depend heavily on how many people still want in on the joke.'
           },
           {
             title: 'Count the voices',
-            text: 'A few fans can post hundreds of times. In a pump and dump, promoters hype a token and then sell to newcomers. When buyers disappear, the entire purchase can lose its value.'
+            text: 'A handful of fans can write hundreds of posts. In a pump and dump, promoters hype a token and then sell to newcomers. If buyers disappear, the people left holding the token can lose everything they spent.'
           }
         ],
         sheet: 'hype-check',
@@ -22,7 +22,7 @@ export const modules = [
         caption: 'The purple line counts posts. The green line counts different authors. At the last point, 31 authors wrote 279 posts.',
         takeaway: 'Divide 279 by 31. That’s nine posts per author on average. How many buyers can you actually identify from those posts?',
         quiz: {
-          question: 'A token gets twice as many mentions from the same ten accounts. What doubled?',
+          question: 'The same ten accounts publish twice as many posts about Button as yesterday. What doubled?',
           choices: ['The number of buyers', 'The number of posts', 'The money available to sellers'],
           answer: 1,
           why: 'The posts measure attention. The accounts may have bought nothing at all.'
@@ -30,7 +30,7 @@ export const modules = [
       },
       {
         title: 'What would one cent mean?',
-        goal: 'Turn a tiny token price into a value you can compare.',
+        goal: 'Work out what “just a penny” would mean for all 300 billion Buttons.',
         steps: [
           {
             title: 'Count the tokens',
@@ -38,12 +38,12 @@ export const modules = [
           },
           {
             title: 'Check the claim',
-            text: 'Someone says, “It only has to reach a penny.” At one cent each, those same tokens would be valued at $3 billion. That’s 100 times the original market cap. The calculation tells you how large the claim is, without predicting the odds.'
+            text: 'Someone says, “It only has to reach a penny.” At one cent each, those 300 billion Buttons would be worth $3 billion on paper. That’s 100 times the original market cap. The math can’t tell you how likely that is.'
           }
         ],
         sheet: 'unit-price-bias',
         example: 0,
-        caption: 'The bars show market cap in millions of dollars. Token A has the lowest unit price, yet its $30M bar is longer than Token C’s $20M bar.',
+        caption: 'Token A costs the least per token. Yet its market cap is $30 million, compared with $20 million for token C. Each bar shows millions of dollars.',
         takeaway: 'On paper, give 300 billion tokens a price of half a cent. The implied market cap is $1.5 billion.',
         quiz: {
           question: 'A token has 10 million units in circulation at $0.02 each. What is its market cap?',
@@ -58,7 +58,7 @@ export const modules = [
         steps: [
           {
             title: 'Count both directions',
-            text: 'A wallet lets someone manage tokens. Imagine one wallet buys 100 Buttons, then sells all 100. Its gross activity totals 200 tokens. Its net change, the amount bought minus the amount sold, is zero.'
+            text: 'A wallet lets someone manage tokens. Say one wallet buys 100 Buttons, then sells all 100. Add the two trades and you get 200 tokens of gross activity. Subtract sales from purchases and you get a net change of zero.'
           },
           {
             title: 'Question the pattern',
@@ -67,7 +67,7 @@ export const modules = [
         ],
         sheet: 'wash-trading',
         example: 0,
-        caption: 'Wallet A has the tallest blue bar and no visible green bar. It bought and sold 145,000 tokens each way. K means thousand.',
+        caption: 'Wallet A bought 145,000 tokens and sold all 145,000. That’s why it has the tallest blue bar and no visible green bar. K means thousand.',
         takeaway: 'Compare A with C. C bought 66,000 and sold 19,000. Which wallet finished with more new tokens?',
         quiz: {
           question: 'A wallet buys 800 tokens and sells 750. How many extra tokens does it hold?',
@@ -83,7 +83,7 @@ export const modules = [
     lessons: [
       {
         title: 'Read the holder list',
-        goal: 'Find out how much supply sits at a few addresses.',
+        goal: 'Check how much of the supply the ten largest addresses hold.',
         steps: [
           {
             title: 'Identify the right token',
@@ -102,12 +102,12 @@ export const modules = [
           question: 'An address holds 24% of all tokens. Which conclusion does that support?',
           choices: ['One person owns exactly 24%', 'The address holds almost a quarter', 'A sale is about to happen'],
           answer: 1,
-          why: 'The balance is visible. The owner, customers behind the address and future plans may be unknown.'
+          why: 'You can see the balance. You may have no way to tell how many people share that address or whether they plan to sell.'
         }
       },
       {
         title: 'Can the rules change?',
-        goal: 'Recognize two permissions that can affect a holder.',
+        goal: 'Who can create more tokens, and who can stop you moving yours?',
         steps: [
           {
             title: 'Who can create more?',
@@ -121,12 +121,12 @@ export const modules = [
         sheet: 'freeze-authority',
         example: 0,
         caption: 'The red bar shows 30,000 frozen tokens in account A. Only the four green balances, totaling 65,000 tokens, are unfrozen.',
-        takeaway: 'On a pretend token profile, list “can create more” and “can freeze” separately. Mark missing information as unknown.',
+        takeaway: 'Make two columns, “Can create more” and “Can freeze transfers.” Write down who has each power. Mark anything you can’t verify as unknown.',
         quiz: {
           question: 'A project permanently removes mint authority. What still needs checking?',
-          choices: ['Whether a freeze authority remains', 'Whether all existing tokens disappeared', 'Whether every holder now has equal shares'],
+          choices: ['Whether anyone can still freeze transfers', 'Whether all existing tokens disappeared', 'Whether every holder now has equal shares'],
           answer: 0,
-          why: 'Removing the power to issue more tokens leaves the separate freeze permission unresolved.'
+          why: 'Creating tokens and freezing transfers are separate powers. Check who, if anyone, still has the second one.'
         }
       },
       {
@@ -160,11 +160,11 @@ export const modules = [
     lessons: [
       {
         title: 'Can the pool handle the sale?',
-        goal: 'Estimate why selling a bigger amount can mean a lower price per token.',
+        goal: 'See why 5,000 tokens priced at five cents each might bring in less than $250.',
         steps: [
           {
             title: 'Picture two reserves',
-            text: 'A trading pool holds two assets that people can swap. Selling Button adds Buttons to the pool and takes the other asset out. In this example, the pool offers progressively less per Button as the sale grows.'
+            text: 'A trading pool holds two assets that people can swap. When you sell Buttons, your tokens go into the pool and you receive some of the other asset. In this pool, the more Buttons you sell at once, the less you get per Button.'
           },
           {
             title: 'Check the whole amount',
@@ -174,7 +174,7 @@ export const modules = [
         sheet: 'price-impact',
         example: 0,
         caption: 'Move right as the sale grows. The rising red line measures the discount from the initial price, reaching 4.76% at 5,000 tokens.',
-        takeaway: 'Subtract $238.10 from $250. Record the $11.90 difference as a separate cost in your paper example.',
+        takeaway: 'Subtract $238.10 from $250. The $11.90 difference is already reflected in the sale quote. Count it only once.',
         quiz: {
           question: 'Which estimate best represents a planned sale of 2,000 tokens?',
           choices: ['A quote for the full 2,000 tokens', 'The last one-token price times 2,000', 'The total market cap divided by 2,000'],
@@ -184,7 +184,7 @@ export const modules = [
       },
       {
         title: 'What if liquidity disappears?',
-        goal: 'See how a stable-looking price can hide a worsening exit.',
+        goal: 'How can a sale bring in less money when the displayed price hasn’t moved?',
         steps: [
           {
             title: 'Look at the reserves',
@@ -208,7 +208,7 @@ export const modules = [
       },
       {
         title: 'Can anyone actually sell?',
-        goal: 'Spot a reason to reject a trade before looking for an entry.',
+        goal: 'Check whether other holders have been able to sell recently.',
         steps: [
           {
             title: 'Check both sides',
@@ -216,7 +216,7 @@ export const modules = [
           },
           {
             title: 'Treat failures seriously',
-            text: 'Repeated failures can also reflect technical problems or low liquidity. Whatever the cause, a paper plan that depends on selling cannot work without a usable exit. Repeated attempts can incur extra network fees.'
+            text: 'Sales can also fail because of technical problems or low liquidity. Until you know you could sell, the exit in your plan is uncertain. Repeated attempts can cost extra network fees.'
           }
         ],
         sheet: 'unsellable-tokens',
@@ -225,18 +225,18 @@ export const modules = [
         takeaway: 'On paper, mark the first hour with buys but no completed sales. You can do this exercise without a wallet.',
         quiz: {
           question: 'Sales worked yesterday. Today, all 35 recorded attempts failed. What can you conclude?',
-          choices: ['The project definitely committed fraud', 'Yesterday’s sales prove the exit works', 'A usable exit today is unconfirmed'],
+          choices: ['The project definitely committed fraud', 'Yesterday’s sales prove the exit works', 'We can’t confirm that sellers can get out today'],
           answer: 2,
-          why: 'The cause is uncertain. The recent failures are enough to reject an example that depends on selling.'
+          why: 'You don’t know why the sales failed. You do know the plan depends on selling, and today’s evidence gives you a reason to pass.'
         }
       }
     ]
   },
   {
-    title: 'Make a paper decision',
+    title: 'Plan a trade on paper',
     lessons: [
       {
-        title: 'Write a buy condition',
+        title: 'Set a rule for buying',
         goal: 'Set a rule before seeing how the next few minutes unfold.',
         steps: [
           {
@@ -245,7 +245,7 @@ export const modules = [
           },
           {
             title: 'Decide when to cancel',
-            text: 'Price has stalled twice near $2.50. Traders call this ceiling resistance. For this paper test, require two closes above $2.50 before recording a possible buy. If the second close falls back below the line, cancel the idea.'
+            text: 'The price has stalled twice near $2.50. Traders call this ceiling resistance. For this paper trade, wait for two consecutive closes above $2.50. If the second candle closes at or below $2.50, skip the trade.'
           }
         ],
         sheet: 'entry-false-break',
@@ -261,20 +261,20 @@ export const modules = [
       },
       {
         title: 'Plan both sell points',
-        goal: 'Compare a profit target with a stop that might fill late.',
+        goal: 'Compare a sale at your profit target with a sale below your stop.',
         steps: [
           {
             title: 'Choose the levels first',
-            text: 'Imagine a paper buy at $25. Buyers previously stepped in near $24.20, a floor called support. This plan puts a stop at $24, below that floor, and a profit target at $27 near an earlier high. The planned loss is $1 per token versus $2 of potential gain before costs.'
+            text: 'On paper, you buy at $25. Buyers stepped in earlier near $24.20, a floor called support. Put the stop for this example just below that floor at $24 and the profit target near an earlier high at $27. That’s a planned $1 loss or a possible $2 gain per token before costs.'
           },
           {
             title: 'Allow for a worse exit',
-            text: 'Where available, a stop-market order triggers a sale at available prices. A stop-limit order sets a lowest acceptable sell price and may go unfilled. Either can leave losses above the plan.'
+            text: 'Where stop-market orders are available, hitting the stop sends an order to sell at the prices buyers offer. A stop-limit order sets the lowest price you’ll accept. It may never fill. In either case, you could lose more than you planned.'
           }
         ],
         sheet: 'exit-plan-gap-risk',
         example: 0,
-        caption: 'The red bars show 195 tokens sold across three buyer prices, all below $24. The average sale price was about $23.49.',
+        caption: 'The red bars show 195 tokens sold at three different prices, all below $24. The average sale price was about $23.49.',
         takeaway: 'For ten tokens, compare a $24 exit with a $23 exit. The loss grows from $10 to $20 before fees.',
         quiz: {
           question: 'Five tokens cost $25 each. A $24 stop triggers, but the sale averages $23. What is the loss before fees?',
@@ -285,21 +285,21 @@ export const modules = [
       },
       {
         title: 'Would you take this trade?',
-        goal: 'Use the evidence to make one final paper decision about Button.',
+        goal: 'Button meets your buy rule. What would you get if you had to sell it all?',
         steps: [
           {
             title: 'Write the plan',
-            text: 'The chart meets your buy rule. Imagine a $150 purchase, a target of $180 and a planned exit at $135 if support fails. Your paper budget allows a $15 loss. Before counting the possible $30 gain, check what selling the whole amount would bring.'
+            text: 'You’re considering $150 worth of Button. The plan is to sell for $180 if the price rises, or $135 if support fails. Your loss budget is $15. Before counting the possible $30 gain, check a quote for selling the whole amount.'
           },
           {
             title: 'Make the call',
-            text: 'At the final check, that sale would bring just $61. Against a $150 purchase, that leaves an $89 shortfall before fees. The exit fails the budget test, so this paper trade is a pass even though mentions are rising.'
+            text: 'The latest quote is just $61. Buying for $150 and selling for $61 would cost you $89 before fees. That’s well over the $15 budget, so you’d skip this trade even as more posts about Button appear.'
           }
         ],
         sheet: 'entry-social-hype',
         example: 0,
-        caption: 'Both lines start at the same height to compare changes. Purple posts rise from 18 to 53 while the green sale quote falls from $150 to $61.',
-        takeaway: 'Write a one-line journal entry with your decision, the evidence and what you would need to check again. A pass counts as a completed exercise.',
+        caption: 'Both lines start at the same height so you can compare how they change. Posts rise from 18 to 53 in purple. The sale quote falls from $150 to $61 in green.',
+        takeaway: 'Write one sentence in your journal explaining why you passed. Include the number that made up your mind and what you’d check next time.',
         quiz: {
           question: 'Which observation rules out this $150 paper purchase under the $15 loss budget?',
           choices: ['A full exit is quoted at $61', 'Mentions reached 53', 'The chart met the buy rule'],
@@ -321,8 +321,8 @@ export const exam = [
   },
   {
     lesson: 4,
-    question: 'Two explorer listings have the same name and logo but different token addresses. What resolves the identity question?',
-    choices: ['The largest number of holders', 'The most recent social post', 'The network and full address verified independently'],
+    question: 'Two tokens in a blockchain explorer share a name and logo but have different addresses. How can you tell which is the one you’re looking for?',
+    choices: ['Pick the one with more holders', 'Trust the most recent social post', 'Verify the network and full address independently'],
     answer: 2,
     why: 'Names and logos can be copied. Matching the network and full token address helps identify the intended asset.'
   },
@@ -335,8 +335,8 @@ export const exam = [
   },
   {
     lesson: 8,
-    question: 'A project’s headline price is steady, but most pool reserves have disappeared. Which comparison matters for a planned exit?',
-    choices: ['The latest follower count versus yesterday’s', 'The same full-size sale quote before and after', 'The token name versus its logo'],
+    question: 'The displayed price hasn’t changed, but most of the pool’s reserves are gone. Which comparison helps you estimate what you could sell for?',
+    choices: ['Follower counts before and after', 'Quotes for selling the same amount before and after', 'The token’s highest and lowest prices last year'],
     answer: 1,
     why: 'A full-size quote reveals how much the smaller pool could now pay for that amount.'
   },
@@ -349,7 +349,7 @@ export const exam = [
   },
   {
     lesson: 12,
-    question: 'The chart meets an entry rule. A $100 position has a $5 loss budget and a full-size exit quote of $88. What does the paper plan say?',
+    question: 'Your buy rule checks out on the chart. You’d pay $100, but a quote for selling it all comes to $88. Your loss budget is $5. What do you decide?',
     choices: ['Record a buy because the chart passed', 'Count the maximum loss as $5', 'Pass because the estimated loss is $12'],
     answer: 2,
     why: 'The current exit quote leaves a $12 shortfall before fees. The loss budget does not guarantee an execution price.'

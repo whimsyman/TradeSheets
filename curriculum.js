@@ -4,11 +4,11 @@ import * as meme from './course-meme.js'
 
 export const courses=[
   {id:'day-trading',title:'Day Trading',symbol:'candles',...day,
-    intro:'Read stock charts, spot a setup and plan your first paper trade from start to finish.'},
+    intro:'Read a candlestick chart and plan a stock trade from entry to exit.'},
   {id:'crypto',title:'Crypto Trading',symbol:'coin',...crypto,
-    intro:'Learn how coins and wallets work, read a price quote and see what a trade really costs.'},
+    intro:'Get to know wallets and exchanges, then work out what a trade really costs.'},
   {id:'meme-coins',title:'Meme Coins',symbol:'meme',...meme,
-    intro:'Look past the hype, spot warning signs and check if you could actually sell a token.'}
+    intro:'Check who owns a token, spot red flags and find out if you could sell it.'}
 ].map(course=>({
   ...course,
   lessons:course.modules.flatMap((section,module)=>section.lessons.map(lesson=>({...lesson,module})))

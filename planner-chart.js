@@ -9,28 +9,34 @@ const paths={
 }
 const mint='var(--tag-green)',red='var(--tag-red)',sky='var(--tag-blue)'
 const f=n=>Math.round(n*100)/100
-const shortPrice=n=>'$'+(n<1e-8||n>=1e9?n.toExponential(3):n.toLocaleString('en-US',{maximumSignificantDigits:7,minimumFractionDigits:n>=1?2:0,maximumFractionDigits:14}))
-export function priceChart(v,p,pattern,outcome,compact=false) {
+function shortPrice(n) {
+  const label=n>=1
+    ?Number(n.toPrecision(7)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6})
+    :n.toLocaleString('en-US',{maximumSignificantDigits:7})
+  return '$'+(label.length>14?n.toExponential(6):label)
+}
+export function priceChart(v,p,pattern,outcome,size='wide') {
   const {entry,t1,t2}=v
   const floor=outcome==='gap'?p.gapPrice:p.stop
-  const W=compact?400:740,H=compact?300:305
-  const rail=compact?W-115:W-150, end=rail-14, origin=end*.64
+  const compact=size!=='wide'
+  const [W,H,rail]=size==='small'?[360,270,236]:size==='medium'?[530,290,394]:[740,305,552]
+  const end=rail-14, origin=end*.64
   const y=n=>f(27+(t2-n)/(t2-floor)*(H-55))
   const ye=y(entry),ys=y(p.stop),y1=y(t1),y2=y(t2)
-  const palette=[['TP 2',t2,mint],['TP 1',t1,mint],['Entry',entry,sky],['Stop',p.stop,red]]
+  const palette=[['Target 2',t2,mint],['Target 1',t1,mint],['Entry',entry,sky],['Stop',p.stop,red]]
   if(outcome==='gap') palette.push(['Gap',floor,'var(--tag-yellow)'])
-  const labels=palette.map(([label,n,color])=>({label,n,color,y:y(n),line:y(n)}))
+  const labels=palette.map(([label,n,color])=>({label,price:shortPrice(n),color,y:y(n),line:y(n)}))
   const gap=compact?43:35
   for(let i=1;i<labels.length;i++) labels[i].y=Math.max(labels[i-1].y+gap,labels[i].y)
   labels.at(-1).y=Math.min(labels.at(-1).y,H-25)
   for(let i=labels.length-2;i>=0;i--) labels[i].y=Math.min(labels[i+1].y-gap,labels[i].y)
-  const guides=labels.map(({n,line,label,color,y:axis})=>`
-    <path d="M0 ${line}H${end}" stroke="${color}" stroke-width="1.2" stroke-opacity=".62" stroke-dasharray="5 5"/>
+  const guides=labels.map(({price,line,label,color,y:axis})=>`
+    <path d="M0 ${line}H${end}" stroke="${color}" stroke-opacity=".62" stroke-dasharray="4 4"/>
     <path d="M${end} ${line}L${rail} ${axis}" stroke="${color}" opacity=".6"/>
     <g fill="${color}" transform="translate(${rail} ${axis})">
-      <rect x="0" y="${compact?-19:-14}" width="${W-rail-4}" height="${compact?38:28}" rx="5" opacity=".115"/>
-      <text x="${compact?7:9}" y="${compact?-4:4}" font-weight="590" font-size="${compact?12:12}">${label}</text>
-      <text x="${compact?7:W-rail-12}" y="${compact?12:4}" font-weight="640" font-size="${compact?13:12.4}" text-anchor="${compact?'start':'end'}">${shortPrice(n)}</text>
+      <path d="M0 -10V10" stroke="${color}" stroke-width="1.5"/>
+      <text x="8" y="${compact?-4:4}" font-weight="580" font-size="${compact?15:13}">${label}</text>
+      <text class="pl-price" x="${compact?8:W-rail-3}" y="${compact?13:4}" font-weight="550" font-size="${price.length<=13?14:12.5}" text-anchor="${compact?'start':'end'}">${price}</text>
     </g>`).join('')
   const line=paths[pattern]
   const base=p.stop, range=t2-base
@@ -85,7 +91,7 @@ export function priceChart(v,p,pattern,outcome,compact=false) {
     future=`<path d="M${origin+8} ${ye}H${end}" stroke="${red}" stroke-width="2" stroke-dasharray="3 5"/>
       <text x="${(origin+end)/2}" y="${ye>H/2?ye-12:ye+19}" fill="${red}" font-size="12" text-anchor="middle" font-weight="650">No fill</text>`
   }
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustrative price chart. ${palette.map(([label,n])=>label+' '+shortPrice(n)).join(', ')}">
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustrative price chart. ${labels.map(({label,price})=>label+' '+price).join(', ')}">
     <rect x="${origin}" y="${y2}" width="${end-origin}" height="${ye-y2}" fill="${mint}" fill-opacity=".085"/>
     <rect x="${origin}" y="${ye}" width="${end-origin}" height="${ys-ye}" fill="${red}" fill-opacity=".115"/>
     <path d="M${origin} ${y2}V${ys}" stroke="var(--sub)" opacity=".55" stroke-dasharray="3 5"/>

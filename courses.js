@@ -1,6 +1,5 @@
 import { icon } from './icons.js'
 import { byId, chartMarkup } from './library.js'
-import { cover } from './course-art.js'
 import { courses, totalLessons, findPage, lessonPath, restore, status, score } from './curriculum.js'
 
 const host=document.querySelector('#learning')
@@ -34,28 +33,52 @@ function launch(c) {
   const state=status(c,progress[c.id])
   return `<a class="btn course-launch" href="${state.href}">${state.title} ${icon('right',16)}</a>`
 }
+const covers={'day-trading':'day',crypto:'crypto','meme-coins':'meme'}
+function cover(id) {
+  return `<img src="./assets/${covers[id]}.webp" width="1024" height="488" alt="">`
+}
+function featuredSheets() {
+  return ['candle-anatomy','support-resistance','risk-reward'].map(id=>{
+    const sheet=byId.get(id)
+    return `<a class="featured-sheet" href="#sheet/${sheet.id}/1" data-sheet="${id}">
+      <div class="chart" aria-hidden="true">${chartMarkup(sheet.study(0).svg)}</div>
+      <div><h3>${esc(sheet.title)}</h3><span>${esc(sheet.topic)}</span></div>${icon('up',17)}
+    </a>`
+  }).join('')
+}
 function hub() {
   const completed=courses.reduce((sum,c)=>sum+progress[c.id].done.length,0)
   const cards=courses.map((c,i)=>{
-    const data=progress[c.id], state=status(c,data)
-    return `<article class="course-card" data-course="${c.id}" style="--delay:${i*.07}s">
+    const state=status(c,progress[c.id])
+    return `<article class="course-card" data-course="${c.id}" style="--delay:${i*.06}s">
       <a href="${path(c)}" aria-label="See ${c.title} lessons" class="course-art">${cover(c.id)}</a>
       <div class="course-card-body">
-        <div class="course-meta">${icon('book',15)}${c.lessons.length} lessons <i></i> ${icon('layers',15)}${c.modules.length} modules</div>
         <h3>${titleLink(c)}</h3>
         <p>${c.intro}</p>
-        ${state.done?`<div class="card-progress">${track(state.done,c.lessons.length)}<span>${state.finished?icon('check',15)+' Completed':state.done+' of '+c.lessons.length}</span></div>`:''}
-        <div class="course-actions">${launch(c)}<a class="outline-link" href="${path(c)}">View lessons ${icon('next',14)}</a></div>
+        ${state.done?`<div class="card-progress"><span>${state.finished?icon('check',16)+' Completed':state.done+' of '+c.lessons.length+' lessons'}</span>${track(state.done,c.lessons.length)}</div>`
+        :`<div class="course-meta">${icon('book',16)}${c.lessons.length} lessons <i></i> ${icon('clock',15)}30 min</div>`}
+        <div class="course-actions">${launch(c)}<a class="outline-link" href="${path(c)}">View lessons</a></div>
       </div>
     </article>`
   }).join('')
-  return `<div class="courses-head"><h2>Choose a course</h2>
-      <div class="overall-progress">${icon('graduate',19)} <span>${completed} of ${totalLessons} lessons complete</span>${track(completed,totalLessons)}</div>
+  return `<div class="course-intro">
+      <div>
+        <h1>Learn to <em>trade</em></h1>
+        <p>A beginner’s guide to reading charts, planning a trade and knowing when to sit one out.</p>
+      </div>
+      <img class="range" alt="" src="./assets/mountains.webp" fetchpriority="high" width="1560" height="520">
+    </div>
+    <div class="courses-head"><h2>Choose a course</h2>
+      <div class="overall-progress"><span>${completed} of ${totalLessons} lessons complete</span>${track(completed,totalLessons)}</div>
     </div>
     <div class="course-grid">${cards}</div>
-    <div class="course-foot"><p class="course-storage">${storageText()}</p>
-      <a href="#library" data-page="library">Browse all cheat sheets ${icon('right',16)}</a>
-    </div>`
+    ${!local||completed?`<p class="course-storage">${storageText()}</p>`:''}
+    <section class="featured">
+      <div class="courses-head"><h2>Essential cheat sheets</h2>
+        <a href="#library" data-action="home">Browse library ${icon('right',17)}</a>
+      </div>
+      <div class="course-grid">${featuredSheets()}</div>
+    </section>`
 }
 function lessonLink(c,n,current) {
   const lesson=c.lessons[n-1]
@@ -77,7 +100,7 @@ function overview(c) {
   const p=progress[c.id]
   return `${crumb(c)}
     <div class="course-overview">
-      <div class="course-summary"><span class="learn-kicker">${icon('graduate',16)} Beginner course</span><h1>${c.title}<span>.</span></h1>
+      <div class="course-summary"><span class="learn-kicker">Beginner course</span><h1>${c.title}</h1>
       <p>${c.intro}</p><div class="course-actions">${launch(c)}<span>${p.done.length} of 12 lessons complete</span></div></div>
       <div class="course-art">${cover(c.id)}</div>
     </div>
@@ -128,7 +151,7 @@ function lessonScreen(c,n,l) {
         <div class="lesson-nav">
           <a href="${path(c,n-1)}">${icon('left',16)} ${n===1?'Course outline':'Previous lesson'}</a>
           <a href="${path(c)}" class="mobile-outline">All lessons</a>
-          <a href="${path(c,n===12?'quiz':n+1)}">${n===12?'Final quiz':'Next lesson'} ${icon('right',16)}</a>
+          <a class="skip-ahead" href="${path(c,n===12?'quiz':n+1)}">${n===12?'Final quiz':'Next lesson'} ${icon('right',16)}</a>
         </div>
       </article>
     </div>`
@@ -148,7 +171,7 @@ function check(c,n,l) {
   const q=l.quiz
   const passed=progress[c.id].done.includes(n)
   const choice=passed?q.answer:picked
-  return `<div class="learn-kicker">${icon(passed?'check':'target',17)} ${passed?'Lesson complete':'Quick check'}</div>
+  return `<div class="learn-kicker">${passed?icon('check',17):''} ${passed?'Lesson complete':'Quick check'}</div>
     <h2>${esc(q.question)}</h2>${answers(q,choice)}
     ${choice===null?'':feedback(q,choice)}
     ${passed?`<a class="btn course-launch" href="${path(c,n===12?'quiz':n+1)}">${n===12?'Go to final quiz':'Continue to lesson '+(n+1)} ${icon('right',17)}</a>`
@@ -176,7 +199,7 @@ function results(c,p) {
   return `${crumb(c,'Quiz results')}
     <div class="exam-box result-box">
       <div class="learn-kicker">${icon('award',19)} ${c.title} · ${state.all?'Course complete':'Quiz complete'}</div>
-      <h1>${total} / ${count}<span>.</span></h1>
+      <h1>${total} / ${count}</h1>
       <p class="learn-note">${total===count?'You answered every question correctly.':'Review the answers below and revisit the lessons you missed.'} Best score ${p.best}/${count}.</p>
       <div class="course-actions">
         ${!state.all?launch(c):next?`<a class="btn course-launch" href="${path(next)}">Explore ${next.title} ${icon('right',16)}</a>`:`<a href="#courses" class="btn course-launch">All courses ${icon('right',16)}</a>`}
