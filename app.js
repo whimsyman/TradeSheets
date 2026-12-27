@@ -25,7 +25,7 @@ const state = { library: clean(), saved: clean() }
 const pageName = () => ({courses:learning.title,library:'Trading Cheat Sheets',saved:'Saved Sheets',planner:'Trade Planner'})[page]+' · TradeSheets'
 const marketLinks = { 'Day Trading':'day-trading', Crypto:'crypto', 'Meme Coins':'meme-coins' }
 const badgeIcons = { Bullish:'up', Bearish:'down', Neutral:'flat', Risk:'shield', Metric:'pulse' }
-const badge = bias => `<span class="badge ${bias}">${icon(badgeIcons[bias],13)}${bias}</span>`
+const badge = bias => `<span class="badge ${bias}">${bias}</span>`
 const control = (action,name,label,extra='') => `<button type="button" class="icon-btn ${extra}" data-action="${action}" aria-label="${html(label)}" title="${html(label)}">${icon(name,19)}</button>`
 const closePanel = control('dismiss','x','Close')
 let page, current, example, results = [], toastTimeout
@@ -55,7 +55,7 @@ function setTheme() {
   b.innerHTML=icon(light?'moon':'sun',21)
   b.title='Switch to '+(light?'dark':'light')+' mode'
   b.setAttribute('aria-label',b.title)
-  $('meta[name="theme-color"]').content=light?'#faf9f4':'#131e1a'
+  $('meta[name="theme-color"]').content=light?'#1b5a3d':'#1c3f30'
 }
 function toggleTheme() {
   const root = document.documentElement
@@ -88,7 +88,7 @@ function toggleSaved(id) {
   if (page==='saved') renderResults()
 }
 function facet(label, key, values, counts, f=filter()) {
-  return `<section class="facet"><h3 class="eyebrow">${label}</h3>${Object.entries(values).map(([name,symbol])=>{
+  return `<section class="facet"><h3>${label}</h3>${Object.entries(values).map(([name,symbol])=>{
     const active=name===f[key]
     return `<button class="filter-option${active?' active':''}" data-filter="${key}" data-value="${name}" aria-pressed="${active}">${icon(symbol)}${name}<small>${counts(name)}</small></button>`
   }).join('')}</section>`
@@ -132,15 +132,15 @@ function renderToolbar() {
   $('[data-action=clear-search]').hidden=!f.q
   const offer=$('#plan-link')
   offer.hidden=page!=='library' || (!['Meme Coins','Crypto'].includes(f.market) && f.topic!=='Entries & Exits' && !/buy|sell|stop|planner|take profit|entry|exit/i.test(f.q))
-  offer.innerHTML=offer.hidden?'':`<div>${icon('plan',21)}<span>Map an entry, stop-loss and profit targets</span></div>
-    <a class="btn" href="#planner/${f.market==='Meme Coins'?'meme-coins':'crypto'}">Open planner ${icon('flat',15)}</a>`
+  offer.innerHTML=offer.hidden?'':`<div><span>Work out an entry, a stop-loss and profit targets on paper</span></div>
+    <a class="btn" href="#planner/${f.market==='Meme Coins'?'meme-coins':'crypto'}">Open planner</a>`
 }
 function card(s,i) {
   return `<article class="card" style="--delay:${Math.min(i,6)*32}ms">
     <a href="#sheet/${s.id}/1" data-sheet="${s.id}" aria-label="${html(s.title)} · ${s.topic}">
-      <div class="card-top"><div class="chart" aria-hidden="true">${chartMarkup(s.study(0).svg)}</div>${badge(s.bias)}</div>
-      <div class="card-copy"><h3>${html(s.title)}</h3>
-        <div class="meta">${icon(topics[s.topic],15)}${s.topic}<b></b>${EXAMPLES} examples</div>
+      <h3>${html(s.title)}</h3>
+      <div class="chart" aria-hidden="true">${chartMarkup(s.study(0).svg)}</div>
+      <div class="card-copy"><div class="meta">${badge(s.bias)}<span>${s.topic}</span></div>
         <p>${html(s.summary)}</p>
       </div>
     </a>${saveButton(s)}</article>`
@@ -152,7 +152,7 @@ function displayCards(start=0) {
   const rows=results.slice(start,limit).map(card).join('')
   cards.insertAdjacentHTML('beforeend',rows)
   $('#more').innerHTML=limit<results.length ?
-    `<button class="btn" data-action="more">Load more sheets ${icon('chev',16)}</button><p>Showing ${limit} of ${results.length} sheets</p>` : ''
+    `<button class="btn" data-action="more">Load more sheets</button><p>Showing ${limit} of ${results.length} sheets</p>` : ''
   if (!limit) {
     const blank=page==='saved' && !saved.size
     cards.innerHTML=`<div class="empty">${icon(blank?'bookmark':'search',34)}
@@ -243,14 +243,14 @@ function modalHeader(title) {
 function about() {
   modal(modalHeader('About TradeSheets')+`<div class="prose"><p>Start with one of three beginner courses or explore ${sheets.length} cheat sheets. Each sheet pairs an explanation with 16 simulated examples, a data table and a source for further reading.</p>
     <h3>How to read the examples</h3>
-    <p>On candlesticks, green marks a close above the open and coral marks a close below. Wicks mark the high and low. Other diagrams use color to separate values or scenarios. Read the table for exact quantities and units.</p>
+    <p>On candlesticks, green marks a close above the open and red marks a close below. Wicks mark the high and low. Other diagrams use color to separate values or scenarios. Read the table for exact quantities and units.</p>
     <p>Bullish and bearish labels describe common interpretations. An example can play out in either direction. The mix of outcomes is designed for practice and says nothing about real-world odds.</p>
     <h3>Risk and further reading</h3>
     <p>These are educational illustrations. They contain no live prices, backtests or personalized trading advice. Frequent trading can lead to substantial losses, and borrowing can magnify them. Thinly traded tokens can be difficult or impossible to sell. Be wary of social media promotions.</p>
     <ul>
-      <li><a href="https://www.finra.org/investors/insights/frequent-intraday-trading">FINRA · Intraday trading risks ${icon('up',14)}</a></li>
-      <li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/crypto-scams">Investor.gov · Crypto scams ${icon('up',14)}</a></li>
-      <li><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/what-is-technical-analysis">Fidelity · Technical analysis ${icon('up',14)}</a></li>
+      <li><a href="https://www.finra.org/investors/insights/frequent-intraday-trading">FINRA: intraday trading risks</a></li>
+      <li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/crypto-scams">Investor.gov: crypto scams</a></li>
+      <li><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/what-is-technical-analysis">Fidelity: technical analysis</a></li>
     </ul><h3>On this device</h3><p>Lesson progress, quiz results, bookmarks and display preferences are stored in this browser. Clearing site data removes them.</p></div>`)
 }
 function openSheet(sheet,i=0,push=true) {
@@ -260,10 +260,10 @@ function openSheet(sheet,i=0,push=true) {
   example=i
   if (push) history.pushState({parent:page,from:location.hash},'',`#sheet/${sheet.id}/${i+1}`)
   document.title=sheet.title+' · TradeSheets'
-  const sections=[['book','How to read it',sheet.read],['check','What to check',sheet.check],['alert','Common mistake',sheet.trap]]
+  const sections=[['How to read it',sheet.read],['What to check',sheet.check],['Common mistake',sheet.trap]]
   reader.setAttribute('aria-label',sheet.title)
   reader.innerHTML=`<div class="reader-head">
-    <div class="row">${icon(topics[sheet.topic])}${sheet.topic} ${badge(sheet.bias)}</div>
+    <div class="row">${sheet.topic} ${badge(sheet.bias)}</div>
     <div class="row">${saveButton(sheet)}${control('copy','chain','Copy link to example')}${control('print','print','Print sheet')}${control('close','x','Close sheet')}</div>
   </div>
   <div class="reader-body">
@@ -277,14 +277,14 @@ function openSheet(sheet,i=0,push=true) {
         </div>
         <div id="figure" aria-live="polite"></div>
       </div>
-      <div class="explanation">${sections.map(([ic,title,text])=>`<section><h3>${icon(ic,17)}${title}</h3><p>${html(text)}</p></section>`).join('')}
-        <a href="${html(sheet.source)}" target="_blank" rel="noopener noreferrer">${html(sheet.sourceName)} ${icon('up',14)}</a>
+      <div class="explanation">${sections.map(([title,text])=>`<section><h3>${title}</h3><p>${html(text)}</p></section>`).join('')}
+        <a href="${html(sheet.source)}" target="_blank" rel="noopener noreferrer">${html(sheet.sourceName)}</a>
       </div>
     </div>
-    ${sheet.topic==='Entries & Exits'?`<a class="btn sheet-plan" href="#planner/${state.library.market==='Meme Coins' || !sheet.markets.includes('Crypto')?'meme-coins':'crypto'}">${icon('plan',16)}Try the trade planner ${icon('flat',16)}</a>`:''}
+    ${sheet.topic==='Entries & Exits'?`<a class="btn sheet-plan" href="#planner/${state.library.market==='Meme Coins' || !sheet.markets.includes('Crypto')?'meme-coins':'crypto'}">Try the trade planner</a>`:''}
     <div class="table-label"><h3>Example data</h3><span>Simulated values</span></div>
     <div id="example-table"></div>
-    <div class="reader-end"><p>${html(sheet.markets.join('  ·  '))}</p><p>For education only. Trading involves risk.</p></div>
+    <div class="reader-end"><p>${html(sheet.markets.join(', '))}</p><p>For education only. Trading involves risk.</p></div>
   </div>`
   renderExample()
   if (!reader.open) reader.showModal()
@@ -336,7 +336,7 @@ function drawPlots(focus) {
     const line=cases.map(({label},i)=>`<option value="${i}" ${index===i?'selected':''} ${selection[1-side]===i?'disabled':''}>${i+1}. ${html(label)}</option>`).join('')
     return `<section><select aria-label="Example ${side+1}" data-plot="${side}">${line}</select>
       <div class="chart">${chartMarkup(svg)}</div><p>${html(note)}</p>
-      <button class="link" data-example="${index}">View example ${index+1} ${icon('up',14)}</button>
+      <button class="link" data-example="${index}">View example ${index+1}</button>
     </section>`
   }).join('')
   if(focus!==undefined) $(`[data-plot="${focus}"]`).focus({preventScroll:true})
@@ -433,6 +433,7 @@ document.addEventListener('click',e=>{
   const t=target.dataset
   if(t.action) {e.preventDefault(); actions[t.action]()}
   if(t.page) {e.preventDefault(); go(t.page)}
+  if(t.topic) {e.preventDefault(); state.library={...clean(),topic:t.topic}; go('library')}
   if(t.sheet) {e.preventDefault(); openSheet(byId.get(t.sheet),Number(t.case)||0)}
   if(t.save) toggleSaved(t.save)
   if(t.filter) selectFilter(target)

@@ -22,13 +22,13 @@ Read the [24 entry and exit guides](https://sheets.justloofy.dev/#entries-exits)
 
 ## Run locally
 
-The site uses native browser JavaScript, interactive SVG charts and WebP illustrations. No build, package install, accounts, market feeds or API keys are required. With Node.js 22.7+ installed, run the following from this directory.
+The site uses native browser JavaScript and SVG drawings. No build, package install, accounts, market feeds or API keys are required. With Node.js 22.7+ installed, run the following from this directory.
 
 ```sh
 node dev.mjs
 ```
 
-Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check lessons, quiz scoring, progress recovery, planner calculations, chart geometry, example uniqueness, tables, filters and search.
+Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check lessons, quiz scoring, progress recovery, planner calculations, chart geometry, the candlestick shapes drawn on the course pages, example uniqueness, tables, filters and search.
 
 ## Source map
 
@@ -45,7 +45,7 @@ Visit [the local preview](http://127.0.0.1:4173). Run `node --test` to check les
 | `course-day.js`, `course-crypto.js`, `course-meme.js` | Lessons, questions, answer explanations and sources |
 | `curriculum.js` | Course routes, progress and scoring |
 | `courses.js`, `courses.css` | Course pages, interactive checks and quizzes |
-| `assets/*.webp` | Mountain panorama and three illustrated course covers |
+| `plates.js` | Drawings on the course pages: candle shapes, the marked-up trade, order book, fee receipt and token checks |
 | `index.html`, `style.css`, `icons.js` | Layout, responsive themes, print styles and icons |
 
 Every study is deterministic. A URL such as [Bullish Engulfing, example 3](https://sheets.justloofy.dev/#sheet/bullish-engulfing/3) always opens the same scenario. References are attached to individual sheets. The chart data, tables and notes are generated locally from the same example inputs.

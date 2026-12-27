@@ -3,11 +3,11 @@ import * as crypto from './course-crypto.js'
 import * as meme from './course-meme.js'
 
 export const courses=[
-  {id:'day-trading',title:'Day Trading',symbol:'candles',...day,
+  {id:'day-trading',title:'Day trading',symbol:'candles',...day,
     intro:'Read a candlestick chart and plan a stock trade from entry to exit.'},
-  {id:'crypto',title:'Crypto Trading',symbol:'coin',...crypto,
+  {id:'crypto',title:'Crypto trading',symbol:'coin',...crypto,
     intro:'Get to know wallets and exchanges, then work out what a trade really costs.'},
-  {id:'meme-coins',title:'Meme Coins',symbol:'meme',...meme,
+  {id:'meme-coins',title:'Meme coins',symbol:'meme',...meme,
     intro:'Check who owns a token, spot red flags and find out if you could sell it.'}
 ].map(course=>({
   ...course,

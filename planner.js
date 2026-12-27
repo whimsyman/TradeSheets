@@ -63,7 +63,7 @@ const field=(key,title,unit='$',extra='')=>`<label class="pl-field">${title}
   <span class="pl-input">${unit==='$'?'$':''}<input inputmode="decimal" type="text" id="pl-${key}" name="${key}" aria-label="${title}" autocomplete="off" spellcheck="false" ${extra}>${unit==='%'?'%':''}</span></label>`
 const readValue=s=>/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s.trim()) ? Number(s) : NaN
 const getValues=()=>({...Object.fromEntries([...root.querySelectorAll('input[name]')].map(el=>[el.name,readValue(el.value)])),manual})
-const sheetLink=id=>byId.has(id)?`<a class="pl-sheet" href="#sheet/${id}/1" data-sheet="${id}">${byId.get(id).title} ${icon('up',13)}</a>`:''
+const sheetLink=id=>byId.has(id)?`<a class="pl-sheet" href="#sheet/${id}/1" data-sheet="${id}">${byId.get(id).title} sheet</a>`:''
 const cleanNumber=n=>Number(n.toPrecision(12)).toString()
 let mode='', index=0, manual=false, outcome='plan', scenario, frame=''
 const drafts=new Map()
@@ -123,7 +123,7 @@ function build() {
         <div class="pl-pair">${field('fee','Fee per side','%')}${field('slip','Slippage per side','%')}</div>
         <div id="pl-error" role="alert"></div>
         <p class="pl-caption">Prices are simulated. Edits last until you reload this tab. The planner never places orders.</p>
-        <button data-pl="back-to-chart" class="btn primary">View updated chart ${icon('chart',16)}</button>
+        <button data-pl="back-to-chart" class="btn primary">View updated chart</button>
       </div>
     </section>
   </div>
@@ -135,7 +135,7 @@ function build() {
         <div class="pl-gap">${field('gapPct','Extra drop below stop','%')}<p>A stop is a trigger. A fast move can cause a worse fill, and a stop-limit order may never fill.</p></div>
       </section>
       <section class="pl-guide">
-        ${heading('When to buy or sell','<a href="#entries-exits" class="all-guides">All guides '+icon('flat',15)+'</a>')}
+        ${heading('When to buy or sell','<a href="#entries-exits" class="all-guides">All guides</a>')}
         <div id="pl-rules"></div>
       </section>
     </div>
@@ -150,7 +150,7 @@ function build() {
           <p>One R equals the modeled dollar loss at the stop. The 1R and 3R button solves for prices that would return those multiples after costs if the entire position sold there. They illustrate the math. Check actual overhead resistance separately.</p>
           <p>Both targets assumes two separate fills in the selected proportions. The partial scenario leaves the original stop on the remaining tokens. Confirm order behavior after any partial sale. Some venues cancel linked orders.</p>
           <p>Actual trading costs, price impact, network charges, token taxes and rounding rules can change the result. This model applies only the fee and slippage estimates you enter.</p>
-          ${urls.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ${icon('up',13)}</a>`).join('')}
+          ${urls.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}
         </details>
       </section>
     </div>
@@ -274,7 +274,7 @@ function render(){
     ['blocked','No exit','Zero recovery',p.blocked]
   ]
   $('#pl-table').innerHTML=`<table aria-label="Trade outcomes"><thead><tr><th>Scenario</th><th>Sale assumption</th><th>Net result</th></tr></thead>
-    <tbody>${cases.map(([key,label,desc,value])=>`<tr class="${key===outcome?'highlight':''}"><td><button data-sim="${key}">${label} ${icon('up',12)}</button></td><td>${desc}</td><td>${pnl(value)}</td></tr>`).join('')}</tbody></table>`
+    <tbody>${cases.map(([key,label,desc,value])=>`<tr class="${key===outcome?'highlight':''}"><td><button data-sim="${key}">${label}</button></td><td>${desc}</td><td>${pnl(value)}</td></tr>`).join('')}</tbody></table>`
   const warnings=[]
   if(scenario.warning) warnings.push(scenario.warning)
   if(p.capped) warnings.push('Cash limit reached. This model uses the full balance, so the loss at the stop is below the specified budget.')
@@ -291,7 +291,7 @@ function render(){
     ['When to skip it',scenario.cancel+' '+(isMeme()?'Verify actual sells, available pool depth and who can pull liquidity. A quoted market cap says little about the price available for your exit.':'A target multiple alone does not establish that price can reach it. Check for nearby sellers first.'),isMeme()?'entry-sellability':'entry-room']
   ]
   $('#pl-rules').innerHTML=(warnings.length?`<div class="pl-warning">${icon('alert',18)}<div>${warnings.map(w=>`<p>${w}</p>`).join('')}</div></div>`:'')
-    +steps.map(([title,copy,ref],i)=>`<div class="pl-step"><b>0${i+1}</b><div><h3>${title}</h3><p>${copy}</p>${sheetLink(ref)}</div></div>`).join('')
+    +steps.map(([title,copy,ref],i)=>`<div class="pl-step"><b>${i+1}</b><div><h3>${title}</h3><p>${copy}</p>${sheetLink(ref)}</div></div>`).join('')
 }
 function scrollToSection(selector){
   const section=$(selector)
